@@ -42,7 +42,6 @@
 
 ## Features
 
-
 - **GitHub-style grid.** Every habit is a card with a horizontally scrolling 53-week grid that opens on today. The list of habits scrolls vertically.
 - **One-tap check-in.** Mark today with one tap, fix any past day by tapping its square. Future days are locked.
 - **Reorder your habits.** Hold a card (or grab the handle) and drag it; the order is saved and synced.
