@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -19,6 +20,7 @@ class HomeScreen extends StatefulWidget {
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
+
 
 class _HomeScreenState extends State<HomeScreen> {
   late final Stream<HabitsSnapshot> _stream = habitRepo.watchHabits();
@@ -200,10 +202,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               onReorder: (o, n) => _onReorder(habits, o, n),
                               proxyDecorator: (child, index, animation) =>
                                   Material(type: MaterialType.transparency, child: child),
-                              itemBuilder: (_, i) => ReorderableDelayedDragStartListener(
+                              itemBuilder: (_, i) => _HoldToReorder(
                                 key: ValueKey(habits[i].id),
                                 index: i,
-                                child: HabitCard(habit: habits[i], index: i),
+                                child: HabitCard(habit: habits[i]),
                               ),
                             ),
                     ),
@@ -216,6 +218,18 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+}
+
+/// Starts a drag only after the finger stays still on a card for [holdTime].
+/// Moving before that scrolls the list as usual.
+class _HoldToReorder extends ReorderableDragStartListener {
+  const _HoldToReorder({super.key, required super.index, required super.child});
+
+  static const holdTime = Duration(seconds: 1);
+
+  @override
+  MultiDragGestureRecognizer createRecognizer() =>
+      DelayedMultiDragGestureRecognizer(delay: holdTime, debugOwner: this);
 }
 
 /// Shows "offline / syncing" only if data stays unconfirmed for 3+ seconds,
